@@ -11,13 +11,12 @@ window.APP_CONFIG = {
   stores: {
     "delhi-new-friends-colony": {
       name: "ProManage-Delhi-New Friends Colony",
-      // REPLACE with the store's real link:
-      // https://search.google.com/local/writereview?placeid=YOUR_PLACE_ID
-      googleReviewUrl: ""
+      // Opens the ProManage review box. Both sample stores use the same Google listing for now.
+      googleReviewUrl: "https://www.google.com/search?q=promanage#lrd=0x3a525d2bdb461105:0xc46b7b03a93e49fd,3,,,,"
     },
     "ghaziabad-indirapuram": {
       name: "ProManage-Ghaziabad-Indirapuram",
-      googleReviewUrl: ""
+      googleReviewUrl: "https://www.google.com/search?q=promanage#lrd=0x3a525d2bdb461105:0xc46b7b03a93e49fd,3,,,,"
     }
   },
   defaultStore: "delhi-new-friends-colony",
