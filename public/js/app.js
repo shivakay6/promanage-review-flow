@@ -7,7 +7,7 @@
 
   const state = {
     selected: new Set(), review: "", draftedFor: "", busy: false, stale: false,
-    showNote: true, history: [], copied: false, run: 0,
+    showNote: true, history: [], run: 0,
     name: "", phone: "", issues: new Set(), comment: "", issueOrder: null
   };
 
@@ -95,12 +95,6 @@
         <div class="hint" id="hint"><b>Next, paste your review on Google.</b><p>We'll copy it for you. Just paste it in the Google review box and post.</p></div>
         <button type="button" class="btn primary round" id="copy">${ICON_COPY}Copy Review and Open Google</button>
         <p class="tiny">Takes just a few seconds</p>
-        <div class="done" id="done" hidden>
-          <b>🎉 Thank you! Your review is copied.</b>
-          <p>ⓘ On the Google page:</p>
-          <ol><li>Tap the review box and <strong>paste</strong> your review.</li><li>Tap <strong>Post</strong> to publish it.</li></ol>
-          <a href="${esc(googleUrl())}">Open Google review page</a>
-        </div>
       </div>`);
 
     app.querySelectorAll(".chip").forEach(btn => btn.onclick = () => {
@@ -113,7 +107,7 @@
     });
     $("#closeNote").onclick = () => { state.showNote = false; paint(); };
     $("#regen").onclick = () => generate();
-    $("#text").oninput = e => { state.review = e.target.value; state.copied = false; paint(true); };
+    $("#text").oninput = e => { state.review = e.target.value; paint(true); };
     $("#copy").onclick = copyAndGo;
     paint();
   }
@@ -145,8 +139,7 @@
     $("#regen").disabled = state.busy;
     $("#copy").disabled = state.busy || !state.review.trim();
     $("#count").textContent = state.review.length + " chars";
-    $("#hint").hidden = state.copied || !state.review;
-    $("#done").hidden = !state.copied;
+    $("#hint").hidden = !state.review;
   }
 
   async function fetchReview(ids) {
@@ -155,7 +148,7 @@
         const res = await fetch("api/generate-review", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ brand: C.brand.name, store: store.name,
+          body: JSON.stringify({ brand: C.brand.name, business: C.businessType, store: store.name,
             highlights: labels(new Set(ids)), previous: state.history.slice(-5) }),
           signal: AbortSignal.timeout(12000)
         });
@@ -172,7 +165,7 @@
     const run = state.run;
     const ids = [...state.selected];
     const asked = signature();
-    state.busy = true; state.stale = false; state.copied = false;
+    state.busy = true; state.stale = false;
     paint();
     const [review] = await Promise.all([fetchReview(ids), wait(1100)]);
     state.busy = false;
@@ -197,17 +190,11 @@
       ? navigator.clipboard.writeText(value).catch(legacy) : legacy();
   }
 
-  let redirectTimer;
   async function copyAndGo() {
     try { await copyText(state.review.trim()); }
     catch (e) { toast("Couldn't copy. Please select the text and copy it."); return; }
-    state.copied = true;
-    paint();
-    toast("✓ Review copied. Opening Google...");
-    $("#done").scrollIntoView({ behavior: "smooth", block: "end" });
-    clearTimeout(redirectTimer);
-    // Same-tab navigation after a pause: pop-up blockers can't stop it.
-    redirectTimer = setTimeout(() => location.assign(googleUrl()), 2500);
+    // Same tab, straight away: pop-up blockers can't stop it.
+    location.assign(googleUrl());
   }
 
   let toastTimer;

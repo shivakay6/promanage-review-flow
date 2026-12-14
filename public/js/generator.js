@@ -1,86 +1,86 @@
 /* Built-in review writer: no API key or server needed. */
 (function () {
   const BANK = {
-    ease: [
-      "The dashboard is simple to use and I found my way around quickly.",
-      "Everything is laid out clearly, so daily tasks take very little effort.",
-      "It is easy to use, even for people on the team who are not very technical.",
-      "I like that I can manage things from one screen without any confusion."
+    speed: [
+      "The loan was processed quickly without making me wait around.",
+      "I got my loan sorted much faster than I expected.",
+      "The whole loan process moved quickly, which really helped.",
+      "Processing was fast and there were no unnecessary delays."
     ],
-    listings: [
-      "Keeping our store listings accurate is much easier now.",
-      "Updating details across locations no longer feels like a chore.",
-      "Listing management is handled neatly, with everything in one place.",
-      "Our business information stays consistent, which really helps customers find us."
+    valuation: [
+      "The gold was valued in front of me and explained clearly.",
+      "Gold valuation felt fair and transparent.",
+      "They checked my gold carefully and told me how the value was worked out.",
+      "I was comfortable with the way the valuation was done."
     ],
-    reviews: [
-      "Tracking and replying to reviews from one place saves a lot of time.",
-      "Review management has become far more organised for us.",
-      "We can respond to customer reviews quickly and not miss any.",
-      "Having all our reviews together makes follow-ups simple."
+    safety: [
+      "I feel confident that my gold is being kept safely.",
+      "They handled my ornaments with care, which gave me peace of mind.",
+      "The security arrangements at the branch made me feel comfortable.",
+      "Safety of the pledged gold was explained well."
     ],
-    seo: [
-      "Our stores are showing up better in local searches.",
-      "I have noticed an improvement in how easily people find us online.",
-      "The focus on local search visibility is very useful for a multi-store business.",
-      "It helps each location get noticed by nearby customers."
+    rates: [
+      "Interest rates and charges were explained clearly up front.",
+      "The staff were open about the charges, so there was no confusion.",
+      "I understood the interest and fees before going ahead.",
+      "The loan terms and charges were laid out in a simple way."
     ],
-    support: [
-      "The support team was patient and answered my questions clearly.",
-      "Whenever I needed help, the team responded quickly and politely.",
-      "Customer support is friendly and actually follows through.",
-      "The people I spoke to understood the problem and sorted it out."
+    documentation: [
+      "Very little paperwork was needed and it was easy to complete.",
+      "Documentation was simple and the staff helped me through it.",
+      "The paperwork was straightforward, with no running around.",
+      "Submitting my documents was quick and hassle free."
     ],
-    onboarding: [
-      "Onboarding was smooth and well explained.",
-      "Getting started was straightforward, with clear guidance at each step.",
-      "The team walked us through the setup without rushing.",
-      "We were up and running without any hassle."
+    staff: [
+      "The staff were polite and patient with all my questions.",
+      "Branch staff treated me respectfully and guided me well.",
+      "The team at the counter was friendly and helpful.",
+      "Everyone I dealt with was courteous and professional."
     ],
-    value: [
-      "The pricing feels fair for what you get.",
-      "It offers good value for the money.",
-      "For the features included, the cost is very reasonable.",
-      "I feel the plan is worth what we pay."
+    repayment: [
+      "The repayment options are flexible and easy to understand.",
+      "I could choose a repayment plan that suits me.",
+      "They explained the ways to repay clearly.",
+      "Repayment is convenient, which takes some pressure off."
     ]
   };
 
   const OPEN = [
-    "Really happy with my experience with ProManage.",
-    "Had a good experience with the ProManage team.",
-    "ProManage has been a pleasant experience so far.",
-    "Glad we went with ProManage.",
+    "Really happy with my visit to ProManage.",
+    "Had a good experience at this ProManage branch.",
+    "My gold loan experience with ProManage was pleasant.",
+    "Glad I visited ProManage for my loan.",
     "My experience with ProManage has been positive.",
-    "Went in not sure what to expect and came away happy.",
+    "Went in a little unsure and came away happy.",
     "Good experience overall.",
     ""
   ];
   const GENERAL = [
     "Everything felt easy and well managed.",
     "The whole process was smooth from start to finish.",
-    "The team is professional and helpful.",
+    "The staff are professional and helpful.",
     "Things were handled properly without repeated follow-ups.",
-    "It does what I needed it to do.",
-    "Communication was clear and there was no drama at all."
+    "I got the help I needed.",
+    "Everything was explained clearly and there was no confusion."
   ];
   const CLOSE = [
-    "Would definitely recommend them.",
-    "Happy with it.",
-    "Worth a try if you manage business locations.",
-    "Looking forward to continuing with them.",
+    "Would definitely recommend this branch.",
+    "Happy with the service.",
+    "Worth visiting if you need a gold loan.",
+    "I would come here again.",
     "I would suggest them to others.",
     "Keep up the good work.",
-    "A solid choice.",
+    "A dependable place.",
     ""
   ];
 
   const SHORT = [
-    "Good experience with ProManage, would recommend.",
-    "Happy with ProManage. The team is helpful.",
+    "Good experience at ProManage, would recommend.",
+    "Happy with ProManage. The staff are helpful.",
     "Yes, I would suggest ProManage. Smooth experience.",
-    "Glad we went with ProManage.",
-    "ProManage does the job well. Happy with it.",
-    "Nice experience overall, the team was helpful."
+    "Smooth gold loan experience at ProManage.",
+    "ProManage did the job well. Happy with it.",
+    "Nice visit overall, the staff were helpful."
   ];
 
   const seen = new Set();

@@ -22,15 +22,18 @@ window.APP_CONFIG = {
   },
   defaultStore: "delhi-new-friends-colony",
 
-  // "label" is shown to customers. The keys match the sentence bank in generator.js.
+  // Tells the live AI what kind of business this is.
+  businessType: "gold loan and financial services branch",
+
+  // "label" is shown to customers. The ids match the sentence bank in generator.js.
   aspects: [
-    { id: "ease",       label: "Ease of Use" },
-    { id: "listings",   label: "Listing Management" },
-    { id: "reviews",    label: "Review Management" },
-    { id: "seo",        label: "Local Search Visibility" },
-    { id: "support",    label: "Customer Support" },
-    { id: "onboarding", label: "Onboarding" },
-    { id: "value",      label: "Pricing and Value" }
+    { id: "speed",         label: "Quick Loan Processing" },
+    { id: "valuation",     label: "Gold Valuation" },
+    { id: "safety",        label: "Gold Safety and Security" },
+    { id: "rates",         label: "Interest Rates and Charges" },
+    { id: "documentation", label: "Simple Documentation" },
+    { id: "staff",         label: "Staff Behaviour" },
+    { id: "repayment",     label: "Repayment Options" }
   ],
 
   // Try the server's live AI first; falls back to the built-in writer if unavailable.

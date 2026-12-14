@@ -13,10 +13,10 @@ module.exports = async function handler(req, res) {
   const length = ["1 short sentence", "2 to 3 sentences", "4 to 5 sentences"][Math.floor(Math.random() * 3)];
 
   const prompt = [
-    `Draft a Google review that a satisfied customer can edit and post about ${clean(b.brand, 60)} (${clean(b.store, 120)}).`,
+    `Draft a Google review that a satisfied customer can edit and post about ${clean(b.brand, 60)} (${clean(b.store, 120)}), a ${clean(b.business, 80) || "local business"}.`,
     highlights.length ? `The customer says these stood out: ${highlights.join(", ")}.` : "The customer only said the experience was good.",
     `Length: ${length}. Plain, natural first-person English, varied in tone and opening.`,
-    "Do not invent names, numbers, dates, prices or specific events. No hashtags, emojis or quotation marks.",
+    "Do not invent names, numbers, dates, prices, interest rates, loan amounts or specific events. No hashtags, emojis or quotation marks.",
     previous.length ? `Make it clearly different from these earlier drafts:\n- ${previous.join("\n- ")}` : "",
     "Reply with the review text only."
   ].filter(Boolean).join("\n");
